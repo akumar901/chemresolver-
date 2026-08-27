@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.sqlite
+*.sqlite-journal
+results.csv
+*.lock.json
+.DS_Store
+.ipynb_checkpoints/
+.idea/
+.vscode/
+
+# benchmark artefacts
+label_benchmark.csv
+corpus_verification.csv
+benchmark_cache.sqlite
+verify_cache.sqlite
+benchmark_log.txt
