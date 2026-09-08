@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chemresolver"
+version = "2.0.3"
+description = "Resolve chemical names to identifiers, with stereochemical and isotopic auditing and recorded provenance"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Amar Kumar", email = "amarcompbio@gmail.com" }]
+keywords = ["cheminformatics", "smiles", "inchikey", "pubchem", "stereochemistry",
+            "isotope", "mass-spectrometry", "reproducibility", "provenance"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Chemistry",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+  "rdkit>=2022.9",
+  "requests>=2.25",
+]
+
+[project.optional-dependencies]
+opsin = ["py2opsin>=1.0"]
+moleculeresolver = ["molecule-resolver>=0.5"]
+dev = ["pytest>=7.0", "pytest-cov"]
+all = ["py2opsin>=1.0", "molecule-resolver>=0.5", "pytest>=7.0", "pytest-cov"]
+
+[project.urls]
+Homepage = "https://github.com/akumar901/chemresolver"
+Issues = "https://github.com/akumar901/chemresolver/issues"
+
+[project.scripts]
+chemresolver = "chemresolver.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["chemresolver*"]
+
+[tool.setuptools.package-data]
+chemresolver = ["data/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
